@@ -1,0 +1,14 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.pyc
+
+# Log files
+*.log
+
+# Databases
+*.db
+*.db-journal
+
+# IDE / Editor specific
+.vscode/
+.idea/
