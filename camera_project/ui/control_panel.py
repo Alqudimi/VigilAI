@@ -1,6 +1,6 @@
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSpinBox,
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QSpinBox,
                                QPushButton, QListWidget, QMessageBox, QDialog)
-from PyQt6.QtCore import Qt
+from PySide6.QtCore import Qt
 import os
 from .alert_settings_dialog import AlertSettingsDialog
 from .management_dialog import Management_Dialog

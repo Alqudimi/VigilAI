@@ -1,4 +1,4 @@
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 import pyaudio
 import os
 from vosk import Model, KaldiRecognizer
@@ -8,8 +8,8 @@ class VoiceListenerBot(QThread):
     """
     A QThread that listens for voice commands and emits signals when text is detected.
     """
-    text_detected = pyqtSignal(str)
-    partial_text = pyqtSignal(str)
+    text_detected = Signal(str)
+    partial_text = Signal(str)
 
     def __init__(self, model_path, parent=None):
         super().__init__(parent)

@@ -1,4 +1,4 @@
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 import cv2
 import os
 from ..core.face_training import Training_Face_Model
@@ -7,8 +7,8 @@ class ImageCaptureThread(QThread):
     """
     A QThread for capturing images from a camera feed to be used for face recognition training.
     """
-    progress_updated = pyqtSignal(int)
-    capture_finished = pyqtSignal()
+    progress_updated = Signal(int)
+    capture_finished = Signal()
 
     def __init__(self, subfolder_path, cap, face_cascade_path, parent=None):
         super().__init__(parent)

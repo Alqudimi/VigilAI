@@ -1,4 +1,4 @@
-from PyQt6.QtCore import QThread, pyqtSignal
+from PySide6.QtCore import QThread, Signal
 import cv2
 import numpy as np
 import os
@@ -8,8 +8,8 @@ class TrainingThread(QThread):
     """
     A QThread that handles the face recognition training process in the background.
     """
-    progress_updated = pyqtSignal(int)
-    training_finished = pyqtSignal()
+    progress_updated = Signal(int)
+    training_finished = Signal()
 
     def __init__(self, path_folder, haar_cascade_path, model_path, new_person_id, new_person_name, parent=None):
         super().__init__(parent)

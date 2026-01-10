@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem,
+from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem,
                                QPushButton, QMessageBox, QInputDialog, QComboBox, QLineEdit, QLabel)
 from ..utils.camera_database import get_all_cameras, add_camera, update_camera, delete_camera
 
