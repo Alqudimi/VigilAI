@@ -18,6 +18,8 @@ pip install -r requirements.txt
 python main.py
 ```
 
+On the first run, VigilAI creates the local SQLite schema and prompts you to choose and confirm an administrator password. There is no default administrator password. Store this password securely; it is required for subsequent sign-ins.
+
 The exact camera input, model paths, and output behavior are defined in `main.py` and `camera_project/`. Ensure that the required model files and camera permissions are available before running the program.
 
 ## Repository layout
@@ -29,6 +31,8 @@ The exact camera input, model paths, and output behavior are defined in `main.py
 | `coco.names` | Object-class labels used by the detector |
 | `tests/` | Automated tests |
 
-## Safety and privacy
+## Authentication and safety
+
+VigilAI stores administrator passwords as bcrypt hashes in the local `users.db` database and never creates a shared default credential. Keep the database file protected with the same care as the camera data.
 
 Camera processing can collect sensitive data. Obtain consent, minimize retention, secure stored frames, and avoid exposing camera endpoints without authentication and encryption.

@@ -1,14 +1,32 @@
-import sys
 import sqlite3
-import bcrypt
-from PyQt6.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLineEdit,
-                               QPushButton, QLabel, QMessageBox)
+import sys
+
+from PyQt6.QtWidgets import (
+    QApplication,
+    QDialog,
+    QInputDialog,
+    QLabel,
+    QLineEdit,
+    QMessageBox,
+    QPushButton,
+    QVBoxLayout,
+)
+
 from camera_project.ui.main_window import MainWindow
+from camera_project.utils.auth import (
+    create_initial_admin,
+    initialize_schema,
+    verify_password,
+)
+
+DB_PATH = "users.db"
+
 
 class LoginDialog(QDialog):
     """
     A simple login dialog to authenticate users against the database.
     """
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Login")
@@ -36,65 +54,96 @@ class LoginDialog(QDialog):
         Checks the entered username and password against the database.
         """
         username = self.username_input.text()
-        password = self.password_input.text().encode('utf-8') # Encode password for bcrypt
+        password = self.password_input.text().encode(
+            "utf-8"
+        )  # Encode password for bcrypt
 
         if not username or not password:
-            QMessageBox.warning(self, "Login Failed", "Please enter both username and password.")
+            QMessageBox.warning(
+                self, "Login Failed", "Please enter both username and password."
+            )
             return
 
         try:
             conn = sqlite3.connect("users.db")
             cursor = conn.cursor()
-            cursor.execute("SELECT password, account_type FROM users WHERE name = ?", (username,))
+            cursor.execute(
+                "SELECT password, account_type FROM users WHERE name = ?", (username,)
+            )
             result = cursor.fetchone()
             conn.close()
 
             if result:
                 hashed_password, account_type = result
-                if bcrypt.checkpw(password, hashed_password):
+                if verify_password(hashed_password, password.decode("utf-8")):
                     self.account_type = account_type
-                    self.accept() # Close the dialog successfully
+                    self.accept()  # Close the dialog successfully
                 else:
-                    QMessageBox.warning(self, "Login Failed", "Invalid username or password.")
+                    QMessageBox.warning(
+                        self, "Login Failed", "Invalid username or password."
+                    )
             else:
-                QMessageBox.warning(self, "Login Failed", "Invalid username or password.")
+                QMessageBox.warning(
+                    self, "Login Failed", "Invalid username or password."
+                )
         except sqlite3.Error as e:
-            QMessageBox.critical(self, "Database Error", f"Could not connect to the user database: {e}")
+            QMessageBox.critical(
+                self, "Database Error", f"Could not connect to the user database: {e}"
+            )
             self.setup_default_admin()
 
-
     def setup_default_admin(self):
-        """Creates a default admin if the database is not set up."""
+        """Initialize the database and require a user-chosen admin password."""
         try:
-            conn = sqlite3.connect("users.db")
-            cursor = conn.cursor()
-            cursor.execute('''
-                CREATE TABLE IF NOT EXISTS users (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name TEXT NOT NULL UNIQUE,
-                    password BLOB NOT NULL,
-                    account_type TEXT NOT NULL,
-                    login_count INTEGER DEFAULT 0,
-                    total_time_spent REAL DEFAULT 0
+            conn = sqlite3.connect(DB_PATH)
+            initialize_schema(conn)
+            existing = conn.execute(
+                "SELECT 1 FROM users WHERE name = ? LIMIT 1", ("admin",)
+            ).fetchone()
+            if existing:
+                conn.close()
+                return
+
+            password, accepted = QInputDialog.getText(
+                self,
+                "Create administrator",
+                "Choose an administrator password:",
+                QLineEdit.EchoMode.Password,
+            )
+            if not accepted or not password:
+                conn.close()
+                QMessageBox.warning(
+                    self,
+                    "Setup required",
+                    "An administrator password is required before signing in.",
                 )
-            ''')
-            # Check if an admin user exists
-            cursor.execute("SELECT id FROM users WHERE name = 'admin'")
-            if not cursor.fetchone():
-                salt = bcrypt.gensalt()
-                hashed_password = bcrypt.hashpw(b'admin', salt)
-                cursor.execute("INSERT INTO users (name, password, account_type) VALUES (?, ?, ?)",
-                               ('admin', hashed_password, 'Administrator'))
-                conn.commit()
-                QMessageBox.information(self, "Database Setup",
-                                        "No users found. A default admin account has been created with username 'admin' and password 'admin'.")
+                return
+            confirmation, confirmed = QInputDialog.getText(
+                self,
+                "Confirm administrator password",
+                "Enter the administrator password again:",
+                QLineEdit.EchoMode.Password,
+            )
+            if not confirmed or password != confirmation:
+                conn.close()
+                QMessageBox.warning(
+                    self, "Setup failed", "The passwords did not match."
+                )
+                return
+            if create_initial_admin(conn, password):
+                QMessageBox.information(
+                    self,
+                    "Database Setup",
+                    "The administrator account was created successfully.",
+                )
             conn.close()
         except sqlite3.Error as e:
-            QMessageBox.critical(self, "Database Error", f"Failed to set up the database: {e}")
+            QMessageBox.critical(
+                self, "Database Error", f"Failed to set up the database: {e}"
+            )
 
 
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     app = QApplication(sys.argv)
 
     login_dialog = LoginDialog()
