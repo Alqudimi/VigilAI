@@ -1,6 +1,6 @@
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton, QLineEdit, QProgressBar, QSpacerItem, QSizePolicy
-from PyQt6.QtGui import QFont, QImage, QPixmap
-from PyQt6.QtCore import Qt, QTimer
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel, QPushButton, QLineEdit, QProgressBar, QSpacerItem, QSizePolicy
+from PySide6.QtGui import QFont, QImage, QPixmap
+from PySide6.QtCore import Qt, QTimer
 import cv2
 import os
 import json

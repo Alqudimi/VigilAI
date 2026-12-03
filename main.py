@@ -1,7 +1,7 @@
 import sys
 import sqlite3
 import bcrypt
-from PyQt6.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLineEdit,
+from PySide6.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLineEdit,
                                QPushButton, QLabel, QMessageBox)
 from camera_project.ui.main_window import MainWindow
 

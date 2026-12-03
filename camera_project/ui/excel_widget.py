@@ -1,8 +1,8 @@
-from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
                                QTableWidget, QTableWidgetItem, QMenuBar, QFileDialog,
                                QMessageBox)
-from PyQt6.QtGui import QAction, QIcon
-from PyQt6.QtCore import QStringListModel
+from PySide6.QtGui import QAction, QIcon
+from PySide6.QtCore import QStringListModel
 import pandas as pd
 import os
 

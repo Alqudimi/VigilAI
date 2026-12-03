@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QDialog, QVBoxLayout, QLabel, QListWidget, QPushButton
+from PySide6.QtWidgets import QDialog, QVBoxLayout, QLabel, QListWidget, QPushButton
 
 class AlertSettingsDialog(QDialog):
     """

@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import (QDialog, QTabWidget, QWidget, QVBoxLayout, QHBoxLayout,
+from PySide6.QtWidgets import (QDialog, QTabWidget, QWidget, QVBoxLayout, QHBoxLayout,
                                QLineEdit, QLabel, QPushButton, QComboBox, QTableWidget,
                                QTableWidgetItem, QMessageBox, QInputDialog, QGridLayout, QCheckBox)
 import sqlite3
