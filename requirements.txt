@@ -18,7 +18,7 @@ requests==2.32.5
 six==1.17.0
 srt==3.5.3
 tqdm==4.67.1
-tzdata==2025.3
+tzdata==2026.6
 urllib3==2.6.3
 vosk==0.3.45
 websockets==15.0.1
