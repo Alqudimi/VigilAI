@@ -8,7 +8,7 @@ opencv-python-headless==4.12.0.88
 pandas==2.3.3
 PyAudio==0.2.14
 pycparser==2.23
-PyQt6==6.10.2
+PyQt6==6.12.1
 PyQt6-Qt6==6.10.1
 PyQt6_sip==13.10.3
 python-dateutil==2.9.0.post0
